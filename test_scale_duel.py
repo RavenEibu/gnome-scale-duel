@@ -70,7 +70,8 @@ def _install_gi_stubs():
 _install_gi_stubs()
 
 from scale_duel import (  # noqa: E402
-    DuelState, scale_candidates, MonitorMode,
+    DuelState, scale_candidates, MonitorMode, Monitor, ScaleStage,
+    APPLY_MODE_VERIFY, APPLY_MODE_TEST, APPLY_MODE_PERSISTENT,
     filter_candidates_by_range, diagonal_inches, parse_edid_physical_size_cm,
     compute_ppi, recommend_scale, recommend_range, resolution_equivalents,
     resolution_targets, text_scale_candidates, letter_for_index, round_name,
@@ -377,3 +378,89 @@ def test_duel_labels_stable_across_whole_tournament():
         match = d.current_match()
         d.pick(match.a)
         assert d.labels == labels_snapshot
+
+
+def test_apply_mode_constants_match_mutter_protocol():
+    assert APPLY_MODE_VERIFY == 0
+    assert APPLY_MODE_TEST == 1
+    assert APPLY_MODE_PERSISTENT == 2
+
+
+def test_scale_stage_call_paths_pass_exact_mutter_methods():
+    class FakeDisplayConfig:
+        def __init__(self):
+            self.calls = []
+
+        def get_current_state(self):
+            return 42, {}
+
+        def apply_monitors_config(self, serial, method, monitor, mode_id, scale):
+            self.calls.append({
+                "serial": serial,
+                "method": method,
+                "connector": monitor.connector,
+                "mode_id": mode_id,
+                "scale": scale,
+            })
+
+    mode = MonitorMode(
+        mode_id="1920x1080@60",
+        width=1920,
+        height=1080,
+        refresh=60.0,
+        preferred_scale=1.0,
+        supported_scales=[1.0, 1.25, 1.5],
+        is_current=True,
+        is_preferred=True,
+    )
+    monitor = Monitor(
+        connector="DP-1",
+        vendor="TestVendor",
+        product="TestProduct",
+        serial="SN123",
+        modes=[mode],
+        current_scale=1.0,
+    )
+
+    fake_dc = FakeDisplayConfig()
+    stage = ScaleStage(fake_dc, monitor)
+
+    # 1. try_scale -> method 1 (APPLY_MODE_TEST)
+    stage.try_scale(1.25)
+    assert stage._pending is True
+    assert len(fake_dc.calls) == 1
+    assert fake_dc.calls[-1]["serial"] == 42
+    assert fake_dc.calls[-1]["method"] == 1
+    assert fake_dc.calls[-1]["scale"] == 1.25
+    assert fake_dc.calls[-1]["connector"] == "DP-1"
+    assert fake_dc.calls[-1]["mode_id"] == "1920x1080@60"
+
+    # 2. confirm -> method 2 (APPLY_MODE_PERSISTENT)
+    stage.confirm(1.25)
+    assert stage._pending is False
+    assert len(fake_dc.calls) == 2
+    assert fake_dc.calls[-1]["serial"] == 42
+    assert fake_dc.calls[-1]["method"] == 2
+    assert fake_dc.calls[-1]["scale"] == 1.25
+
+    # 3. restore_original -> method 2 (APPLY_MODE_PERSISTENT)
+    stage.restore_original()
+    assert stage._pending is False
+    assert len(fake_dc.calls) == 3
+    assert fake_dc.calls[-1]["serial"] == 42
+    assert fake_dc.calls[-1]["method"] == 2
+    assert fake_dc.calls[-1]["scale"] == 1.0
+
+
+if __name__ == "__main__":
+    import importlib
+    mod = importlib.import_module(__name__)
+    fns = [n for n in dir(mod) if n.startswith("test_")]
+    ok = 0
+    for name in fns:
+        try:
+            getattr(mod, name)()
+            ok += 1
+        except Exception as e:
+            print("FAIL", name, repr(e))
+    print(f"{ok}/{len(fns)} passed")

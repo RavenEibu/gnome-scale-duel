@@ -31,10 +31,10 @@ real** on your screen through Mutter's actual DBus interface,
   in shuffled order, so "A" isn't always the lowest scale).
 - **Football-style bracket naming**: Quarterfinal, Semifinal, Final,
   based on how many matches are left.
-- Real live changes via `ApplyMode.TEST` while you duel (Mutter
-  reverts it on its own if you never confirm), and an explicit
-  confirmation dialog before anything is saved (`ApplyMode.PERSISTENT`)
-  or discarded.
+- Real live changes via `ApplyMode.TEST` (Mutter method 1, temporary
+  preview -- reverted automatically by Mutter if you never confirm),
+  and an explicit confirmation dialog before anything is saved
+  (`ApplyMode.PERSISTENT`, Mutter method 2) or discarded.
 
 ## How it works
 
@@ -44,11 +44,12 @@ real** on your screen through Mutter's actual DBus interface,
    targets), always filtered to what Mutter actually supports for
    that mode/panel.
 3. Builds a single-elimination bracket with the candidates you select.
-4. Applies each duel's scale in `ApplyMode.TEST` (temporary --
-   reverted automatically by Mutter if you never confirm).
+4. Applies each duel's scale in `ApplyMode.TEST` (Mutter method 1: temporary
+   preview, reverted automatically by Mutter if you never confirm).
 5. When the bracket finishes, reveals the real winning percentage and
-   asks you to confirm: apply and save (`ApplyMode.PERSISTENT`), or
-   discard and restore what you had before opening the app.
+   asks you to confirm: apply and save (`ApplyMode.PERSISTENT`, Mutter method 2:
+   written to `~/.config/monitors.xml`), or discard and restore what you had
+   before opening the app.
 
 ## Requirements
 

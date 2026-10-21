@@ -37,10 +37,12 @@ sesion grafica (la que tiene el DBUS_SESSION_BUS_ADDRESS de verdad).
    - `GetCurrentState` devuelve el formato de tupla que el codigo
      espera (la firma de Mutter puede variar levemente entre
      versiones -- si explota al parsear, mandame el traceback).
-   - `ApplyMonitorsConfig` en modo TEST (valor 2) realmente cambia
-     la escala en pantalla y se revierte solo si no confirmas.
-   - El modo PERSISTENT (valor 1) deja el cambio guardado de verdad
-     (sobrevive a `gnome-shell --replace` o a un logout/login).
+   - `ApplyMonitorsConfig` en modo TEST (método 1 en protocolo Mutter)
+     realmente cambia la escala en pantalla de forma temporal y se
+     revierte solo si no confirmas.
+   - El modo PERSISTENT (método 2 en protocolo Mutter) deja el cambio
+     guardado de verdad (persistido en ~/.config/monitors.xml, sobrevive
+     a un reinicio de sesión).
 3. Revisar si con mas de un monitor conectado el layout del resto no
    se rompe (el codigo intenta preservar x/y/transform/primary de
    cada uno, pero no se probo con multi-monitor).

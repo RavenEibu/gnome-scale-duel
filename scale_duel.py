@@ -22,13 +22,13 @@ objeto ``/org/gnome/Mutter/DisplayConfig``). Esta app:
    Mutter permite para el monitor elegido (normalmente pasos de
    0.25 entre 1.0 y el máximo que declare el modo).
 3. Para cada duelo, llama a ``ApplyMonitorsConfig`` en modo
-   ``ApplyMode.TEST`` (valor 2) con un timeout corto: la pantalla
+   ``ApplyMode.TEST`` (valor 1) con un timeout corto: la pantalla
    cambia de escala al toque, y si en unos segundos no confirmás con
    ``ConfirmDisplayConfigChange`` (o volvés a aplicar sobre ella),
    Mutter la revierte solo. Así nunca podés quedarte con una pantalla
    rota o sin poder ver el botón para deshacer.
 4. El ganador final se aplica en modo ``ApplyMode.PERSISTENT``
-   (valor 1) recién cuando vos lo confirmás explícitamente desde la
+   (valor 2) recién cuando vos lo confirmás explícitamente desde la
    pantalla de resultado; si preferís, podés "solo ver el número" y
    dejar la pantalla como estaba antes de abrir la app.
 
@@ -71,8 +71,8 @@ DISPLAY_CONFIG_IFACE = "org.gnome.Mutter.DisplayConfig"
 
 # ApplyMode de Mutter (org.gnome.Mutter.DisplayConfig.ApplyMonitorsConfig)
 APPLY_MODE_VERIFY = 0      # solo valida, no cambia nada
-APPLY_MODE_TEST = 2        # aplica temporal, revierte solo si no se confirma
-APPLY_MODE_PERSISTENT = 1  # aplica y guarda
+APPLY_MODE_TEST = 1        # aplica temporal, revierte solo si no se confirma (Mutter TEMPORARY)
+APPLY_MODE_PERSISTENT = 2  # aplica y guarda de forma persistente (Mutter PERSISTENT)
 
 # Cuánto le decimos a Mutter que espere antes de revertir un TEST si no
 # llega la confirmación (Mutter tiene su propio timeout interno de ~20s
@@ -1163,10 +1163,11 @@ class ScaleDuelWindow(Adw.ApplicationWindow):
         self.toast_overlay.add_toast(Adw.Toast.new(message))
 
     def _on_close_request(self, *_args) -> bool:
-        # si hay un TEST de Mutter pendiente sin confirmar, el propio
-        # compositor lo revierte solo (timeout interno). GSettings no
-        # tiene ese mecanismo, así que si cerramos con un preview de
-        # texto/UI sin confirmar, lo revertimos nosotros a mano.
+        # Si hay un TEST (método 1, TEMPORARY) de Mutter pendiente sin confirmar,
+        # el propio compositor revierte la configuración temporal automáticamente
+        # al expirar el timeout o desconectarse el cliente (sin auto-revert si fuera PERSISTENT=2).
+        # GSettings no tiene ese mecanismo temporal nativo, así que si cerramos
+        # con un preview de texto/UI sin confirmar, lo revertimos a mano.
         if isinstance(self.stage, TextScaleStage) and self.stage._pending:
             self.stage.restore_original()
         return False
