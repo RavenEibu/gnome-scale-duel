@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://raveneibu.github.io/"><img src="https://img.shields.io/badge/SYS--02-Linux_%26_Hardware-4CC9F0?style=flat-square&labelColor=0D1117" alt="SYS-02"></a>
-  <img src="https://img.shields.io/badge/platform-GNOME_Wayland-2A313C?style=flat-square&labelColor=0D1117" alt="Platform">
-  <img src="https://img.shields.io/badge/stack-Python_%C2%B7_GTK4_%C2%B7_Mutter_DBus-2A313C?style=flat-square&labelColor=0D1117" alt="Stack">
-  <img src="https://img.shields.io/github/license/RavenEibu/gnome-scale-duel?style=flat-square&labelColor=0D1117&color=2A313C" alt="License">
+  <a href="https://raveneibu.github.io/"><img src="https://img.shields.io/badge/SYS--02-Linux_%26_Hardware-FF9830?style=flat-square&labelColor=0A0604" alt="SYS-02"></a>
+  <img src="https://img.shields.io/badge/platform-GNOME_Wayland-3B2318?style=flat-square&labelColor=0A0604" alt="Platform">
+  <img src="https://img.shields.io/badge/stack-Python_%C2%B7_GTK4_%C2%B7_Mutter_DBus-3B2318?style=flat-square&labelColor=0A0604" alt="Stack">
+  <img src="https://img.shields.io/github/license/RavenEibu/gnome-scale-duel?style=flat-square&labelColor=0A0604&color=3B2318" alt="License">
 </p>
 
 # gnome-scale-duel
