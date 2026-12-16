@@ -1,3 +1,14 @@
+<p align="center">
+  <img src=".github/banner.svg" width="100%" alt="gnome-scale-duel: blind tournament app to compare GNOME Wayland display scales">
+</p>
+
+<p align="center">
+  <a href="https://raveneibu.github.io/"><img src="https://img.shields.io/badge/SYS--02-Linux_%26_Hardware-4CC9F0?style=flat-square&labelColor=0D1117" alt="SYS-02"></a>
+  <img src="https://img.shields.io/badge/platform-GNOME_Wayland-2A313C?style=flat-square&labelColor=0D1117" alt="Platform">
+  <img src="https://img.shields.io/badge/stack-Python_%C2%B7_GTK4_%C2%B7_Mutter_DBus-2A313C?style=flat-square&labelColor=0D1117" alt="Stack">
+  <img src="https://img.shields.io/github/license/RavenEibu/gnome-scale-duel?style=flat-square&labelColor=0D1117&color=2A313C" alt="License">
+</p>
+
 # gnome-scale-duel
 
 A GTK4 / libadwaita app to figure out which display scale actually
@@ -133,3 +144,7 @@ please open an issue with the traceback.
 
 MIT -- see [LICENSE](LICENSE). Free for anyone to use, modify, and
 redistribute.
+
+---
+
+Part of **[The Bench by @RavenEibu](https://raveneibu.github.io/)** · Support open-source work via **[Ko-fi](https://ko-fi.com/raveneibu)** (USD) or **[Cafecito](https://cafecito.app/raveneibu)** (AR).
